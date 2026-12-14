@@ -28,7 +28,7 @@ Users can belong to multiple workspaces and switch between their available works
 ## Tech Stack
 
 - Frontend: Angular.js
-- Backend: Node.js / Express.js
+- Backend: Nest.js
 - Database: MongoDB
 - Authentication: JWT
 - Charts: Chart.js / Recharts

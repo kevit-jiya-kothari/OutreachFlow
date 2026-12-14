@@ -6,9 +6,7 @@ import { ContactDocument } from './schemas/contact.schema.js';
 
 @Injectable()
 export class ContactsService {
-    constructor(
-        private readonly contactsRepository: ContactsRepository,
-    ) { }
+    constructor(private readonly contactsRepository: ContactsRepository) {}
 
     async create(
         dto: CreateContactDto,
@@ -24,18 +22,14 @@ export class ContactsService {
         return this.contactsRepository.create(data);
     }
 
-    async findAll(
-        workspaceId: Types.ObjectId,
-    ): Promise<ContactDocument[]> {
-        return this.contactsRepository.findAll(workspaceId);
+    async findAll(workspaceId: Types.ObjectId): Promise<ContactDocument[]> {
+        return this.contactsRepository.findAll({ workspaceId });
     }
 
-    async findOne(
-        id: Types.ObjectId,
-        workspaceId: Types.ObjectId,
-    ): Promise<ContactDocument> {
-        const contact: ContactDocument | null =
-            await this.contactsRepository.findById(id, workspaceId);
+    async findOne(id: Types.ObjectId, workspaceId: Types.ObjectId): Promise<ContactDocument> {
+        const contact: ContactDocument | null = await this.contactsRepository.findById(id, {
+            workspaceId,
+        });
 
         if (!contact) {
             throw new NotFoundException('Contact not found');
@@ -49,8 +43,11 @@ export class ContactsService {
         workspaceId: Types.ObjectId,
         dto: Partial<CreateContactDto>,
     ): Promise<ContactDocument> {
-        const contact: ContactDocument | null =
-            await this.contactsRepository.update(id, workspaceId, dto);
+        const contact: ContactDocument | null = await this.contactsRepository.update(
+            id,
+            { workspaceId },
+            dto,
+        );
 
         if (!contact) {
             throw new NotFoundException('Contact not found');
@@ -59,12 +56,10 @@ export class ContactsService {
         return contact;
     }
 
-    async remove(
-        id: Types.ObjectId,
-        workspaceId: Types.ObjectId,
-    ): Promise<ContactDocument> {
-        const contact: ContactDocument | null =
-            await this.contactsRepository.delete(id, workspaceId);
+    async remove(id: Types.ObjectId, workspaceId: Types.ObjectId): Promise<ContactDocument> {
+        const contact: ContactDocument | null = await this.contactsRepository.delete(id, {
+            workspaceId,
+        });
 
         if (!contact) {
             throw new NotFoundException('Contact not found');

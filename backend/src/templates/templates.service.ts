@@ -6,9 +6,7 @@ import { TemplateDocument } from './schemas/template.schema.js';
 
 @Injectable()
 export class TemplatesService {
-    constructor(
-        private readonly templatesRepository: TemplatesRepository,
-    ) { }
+    constructor(private readonly templatesRepository: TemplatesRepository) {}
 
     async create(
         dto: CreateTemplateDto,
@@ -24,23 +22,18 @@ export class TemplatesService {
         return this.templatesRepository.create(data);
     }
 
-    async findAll(
-        workspaceId: Types.ObjectId,
-    ): Promise<TemplateDocument[]> {
-        return this.templatesRepository.findAll(workspaceId);
+    async findAll(workspaceId: Types.ObjectId): Promise<TemplateDocument[]> {
+        return this.templatesRepository.findAll({ workspaceId });
     }
 
-    async findOne(
-        id: Types.ObjectId,
-        workspaceId: Types.ObjectId,
-    ): Promise<TemplateDocument> {
-        const template: TemplateDocument | null =
-            await this.templatesRepository.findById(id, workspaceId);
+    async findOne(id: Types.ObjectId, workspaceId: Types.ObjectId): Promise<TemplateDocument> {
+        const template: TemplateDocument | null = await this.templatesRepository.findById(id, {
+            workspaceId,
+        });
 
         if (!template) {
             throw new NotFoundException('Template not found');
         }
-
         return template;
     }
 
@@ -49,27 +42,26 @@ export class TemplatesService {
         workspaceId: Types.ObjectId,
         dto: Partial<CreateTemplateDto>,
     ): Promise<TemplateDocument> {
-        const template: TemplateDocument | null =
-            await this.templatesRepository.update(id, workspaceId, dto);
+        const template: TemplateDocument | null = await this.templatesRepository.update(
+            id,
+            { workspaceId },
+            dto,
+        );
 
         if (!template) {
             throw new NotFoundException('Template not found');
         }
-
         return template;
     }
 
-    async delete(
-        id: Types.ObjectId,
-        workspaceId: Types.ObjectId,
-    ): Promise<TemplateDocument> {
-        const template: TemplateDocument | null =
-            await this.templatesRepository.delete(id, workspaceId);
+    async delete(id: Types.ObjectId, workspaceId: Types.ObjectId): Promise<TemplateDocument> {
+        const template: TemplateDocument | null = await this.templatesRepository.delete(id, {
+            workspaceId,
+        });
 
         if (!template) {
             throw new NotFoundException('Template not found');
         }
-
         return template;
     }
 }

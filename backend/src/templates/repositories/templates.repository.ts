@@ -1,7 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
-import { Template, TemplateDocument } from '../schemas/template.schema.js';
+import { Template } from '../schemas/template.schema.js';
+import { BaseRepository } from '../../common/repositories/base.repository.js';
 
 export interface CreateTemplateData {
     name: string;
@@ -13,49 +14,11 @@ export interface CreateTemplateData {
 }
 
 @Injectable()
-export class TemplatesRepository {
+export class TemplatesRepository extends BaseRepository<Template> {
     constructor(
         @InjectModel(Template.name)
-        private readonly templateModel: Model<Template>,
-    ) { }
-
-    async create(data: CreateTemplateData): Promise<TemplateDocument> {
-        return this.templateModel.create(data);
-    }
-
-    async findAll(
-        workspaceId: Types.ObjectId,
-    ): Promise<TemplateDocument[]> {
-        return this.templateModel.find({ workspaceId }).exec();
-    }
-
-    async findById(
-        id: Types.ObjectId,
-        workspaceId: Types.ObjectId,
-    ): Promise<TemplateDocument | null> {
-        return this.templateModel.findOne({ _id: id, workspaceId }).exec();
-    }
-
-    async update(
-        id: Types.ObjectId,
-        workspaceId: Types.ObjectId,
-        data: Partial<CreateTemplateData>,
-    ): Promise<TemplateDocument | null> {
-        return this.templateModel
-            .findOneAndUpdate(
-                { _id: id, workspaceId },
-                data,
-                { new: true, runValidators: true },
-            )
-            .exec();
-    }
-
-    async delete(
-        id: Types.ObjectId,
-        workspaceId: Types.ObjectId,
-    ): Promise<TemplateDocument | null> {
-        return this.templateModel
-            .findOneAndDelete({ _id: id, workspaceId })
-            .exec();
+        templateModel: Model<Template>,
+    ) {
+        super(templateModel);
     }
 }

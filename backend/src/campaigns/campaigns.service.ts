@@ -6,9 +6,7 @@ import { CampaignDocument } from './schemas/campaign.schema.js';
 
 @Injectable()
 export class CampaignsService {
-    constructor(
-        private readonly campaignsRepository: CampaignsRepository,
-    ) { }
+    constructor(private readonly campaignsRepository: CampaignsRepository) {}
 
     async create(
         dto: CreateCampaignDto,
@@ -35,8 +33,9 @@ export class CampaignsService {
         workspaceId: Types.ObjectId,
         userId: Types.ObjectId,
     ): Promise<CampaignDocument> {
-        const campaign: CampaignDocument | null =
-            await this.campaignsRepository.findById(id, workspaceId);
+        const campaign: CampaignDocument | null = await this.campaignsRepository.findById(id, {
+            workspaceId,
+        });
 
         if (!campaign) {
             throw new NotFoundException('Campaign not found');
@@ -57,18 +56,14 @@ export class CampaignsService {
         return this.campaignsRepository.create(data);
     }
 
-    async findAll(
-        workspaceId: Types.ObjectId,
-    ): Promise<CampaignDocument[]> {
-        return this.campaignsRepository.findAll(workspaceId);
+    async findAll(workspaceId: Types.ObjectId): Promise<CampaignDocument[]> {
+        return this.campaignsRepository.findAll({ workspaceId });
     }
 
-    async findOne(
-        id: Types.ObjectId,
-        workspaceId: Types.ObjectId,
-    ): Promise<CampaignDocument> {
-        const campaign: CampaignDocument | null =
-            await this.campaignsRepository.findById(id, workspaceId);
+    async findOne(id: Types.ObjectId, workspaceId: Types.ObjectId): Promise<CampaignDocument> {
+        const campaign: CampaignDocument | null = await this.campaignsRepository.findById(id, {
+            workspaceId,
+        });
 
         if (!campaign) {
             throw new NotFoundException('Campaign not found');
@@ -100,8 +95,11 @@ export class CampaignsService {
             }),
         };
 
-        const campaign: CampaignDocument | null =
-            await this.campaignsRepository.update(id, workspaceId, data);
+        const campaign: CampaignDocument | null = await this.campaignsRepository.update(
+            id,
+            { workspaceId },
+            data,
+        );
 
         if (!campaign) {
             throw new NotFoundException('Campaign not found');
@@ -110,12 +108,10 @@ export class CampaignsService {
         return campaign;
     }
 
-    async delete(
-        id: Types.ObjectId,
-        workspaceId: Types.ObjectId,
-    ): Promise<CampaignDocument> {
-        const campaign: CampaignDocument | null =
-            await this.campaignsRepository.delete(id, workspaceId);
+    async delete(id: Types.ObjectId, workspaceId: Types.ObjectId): Promise<CampaignDocument> {
+        const campaign: CampaignDocument | null = await this.campaignsRepository.delete(id, {
+            workspaceId,
+        });
 
         if (!campaign) {
             throw new NotFoundException('Campaign not found');
@@ -124,5 +120,3 @@ export class CampaignsService {
         return campaign;
     }
 }
-
-
