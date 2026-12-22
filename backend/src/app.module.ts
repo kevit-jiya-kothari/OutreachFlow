@@ -11,33 +11,32 @@ import { ContactsModule } from './contacts/contacts.module.js';
 import { TemplatesModule } from './templates/templates.module.js';
 import { CampaignsModule } from './campaigns/campaigns.module.js';
 import { HomeModule } from './home/home.module.js';
+import { CloudinaryModule } from './cloudinary/cloudinary.module.js';
 
 @Module({
-  imports: [
-    ConfigModule.forRoot({
-      isGlobal: true,
-    }),
+    imports: [
+        ConfigModule.forRoot({
+            isGlobal: true,
+        }),
 
-    MongooseModule.forRootAsync({
-      imports: [ConfigModule],
-      inject: [ConfigService],
-      useFactory: (configService: ConfigService) => ({
-        uri: configService.get<string>('MONGODB_URI'),
-      }),
-    }),
+        MongooseModule.forRootAsync({
+            imports: [ConfigModule, CloudinaryModule],
+            inject: [ConfigService],
+            useFactory: (configService: ConfigService) => ({
+                uri: configService.get<string>('MONGODB_URI'),
+            }),
+        }),
 
-    AuthModule,
-    UsersModule,
-    WorkspacesModule,
-    WorkspaceMembersModule,
-    ContactsModule,
-    TemplatesModule,
-    CampaignsModule,
-    HomeModule,
-  ],
-  controllers: [AppController],
-  providers: [AppService],
+        AuthModule,
+        UsersModule,
+        WorkspacesModule,
+        WorkspaceMembersModule,
+        ContactsModule,
+        TemplatesModule,
+        CampaignsModule,
+        HomeModule,
+    ],
+    controllers: [AppController],
+    providers: [AppService],
 })
 export class AppModule {}
-
-

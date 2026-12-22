@@ -1,9 +1,15 @@
-import { IsEnum, IsMongoId } from 'class-validator';
+import { IsEmail, IsEnum, IsNotEmpty, IsString, MaxLength } from 'class-validator';
 
 export class AddWorkspaceMemberDto {
-    @IsMongoId()
-    userId:string;
+    @IsString()
+    @IsNotEmpty()
+    @MaxLength(100)
+    name: string;
 
-    @IsEnum(['admin', 'member'])
-    role: 'admin' | 'member' = 'member';
+    @IsEmail()
+    @IsNotEmpty()
+    email: string;
+
+    @IsEnum(['editor', 'viewer'])
+    role: 'editor' | 'viewer' = 'viewer';
 }

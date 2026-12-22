@@ -5,16 +5,16 @@ import { WorkspacesController } from './workspaces.controller.js';
 import { WorkspacesRepository } from './repositories/workspaces.repository.js';
 import { Workspace, WorkspaceSchema } from './schemas/workspace.schema.js';
 import { AuthModule } from '../auth/auth.module.js';
+import { UsersModule } from '../users/users.module.js';
 
 @Module({
-  imports: [
-    AuthModule,
-    MongooseModule.forFeature([
-      {name: Workspace.name, schema: WorkspaceSchema },
-    ]),
-  ],
-  providers: [WorkspacesService,  WorkspacesRepository],
-  controllers: [WorkspacesController],
-  exports: [WorkspacesService],
+    imports: [
+        AuthModule,
+        UsersModule,
+        MongooseModule.forFeature([{ name: Workspace.name, schema: WorkspaceSchema }]),
+    ],
+    providers: [WorkspacesService, WorkspacesRepository],
+    controllers: [WorkspacesController],
+    exports: [WorkspacesService],
 })
 export class WorkspacesModule {}

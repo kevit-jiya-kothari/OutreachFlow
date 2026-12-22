@@ -5,22 +5,41 @@ export type UserDocument = HydratedDocument<User>;
 
 @Schema({ timestamps: true })
 export class User {
-  @Prop({ required: true, trim: true })
-  name: string;
+    @Prop({ type: String, required: true, trim: true })
+    name: string;
 
-  @Prop({
-    required: true,
-    unique: true,
-    lowercase: true,
-    trim: true,
-  })
-  email: string;
+    @Prop({
+        type: String,
+        required: true,
+        unique: true,
+        lowercase: true,
+        trim: true,
+    })
+    email: string;
 
-  @Prop({ required: true, select: false })
-  password: string;
+    @Prop({ type: String, required: false, select: false })
+    password?: string;
 
-  @Prop({ default: 'user' })
-  role: string;
+    @Prop({ type: Boolean, default: false })
+    isSuperAdmin: boolean;
+
+    @Prop({ type: Boolean, default: false })
+    isActive: boolean;
+
+    @Prop({ type: Boolean, default: false })
+    isEmailVerified: boolean;
+
+    @Prop({ type: String, select: false })
+    activationTokenHash?: string;
+
+    @Prop({ type: Date, select: false })
+    activationTokenExpiresAt?: Date;
+
+    @Prop({ type: String, select: false })
+    passwordResetTokenHash?: string;
+
+    @Prop({ type: Date, select: false })
+    passwordResetTokenExpiresAt?: Date;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);

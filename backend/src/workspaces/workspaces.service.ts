@@ -34,4 +34,8 @@ export class WorkspacesService {
     async findByOwner(ownerId: Types.ObjectId): Promise<WorkspaceDocument[]> {
         return this.workspacesRepository.findAll({ ownerId });
     }
+
+    async findAllWorkspaces(): Promise<WorkspaceDocument[]> {
+        return this.workspacesRepository.findAll({});
+    }
 }

@@ -1,14 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model, Types } from 'mongoose';
+import { Model } from 'mongoose';
 import { WorkspaceMember } from '../schemas/workspace-member.schema.js';
 import { BaseRepository } from '../../common/repositories/base.repository.js';
-
-export interface CreateWorkspaceMemberData {
-    workspaceId: Types.ObjectId;
-    userId: Types.ObjectId;
-    role: 'owner' | 'admin' | 'member';
-}
 
 @Injectable()
 export class WorkspaceMembersRepository extends BaseRepository<WorkspaceMember> {
@@ -17,5 +11,12 @@ export class WorkspaceMembersRepository extends BaseRepository<WorkspaceMember> 
         memberModel: Model<WorkspaceMember>,
     ) {
         super(memberModel);
+    }
+    async findAllWithDetails(filter: Record<string, unknown>): Promise<unknown[]> {
+        return this.model
+            .find(filter)
+            .populate('workspaceId', 'name slug createdAt ')
+            .populate('userId', 'name email')
+            .exec();
     }
 }

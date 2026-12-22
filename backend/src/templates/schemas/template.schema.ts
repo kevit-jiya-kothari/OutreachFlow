@@ -18,8 +18,21 @@ export class Template {
     @Prop({ required: true, trim: true })
     content: string;
 
+    // Cloudinary image URL
     @Prop({ trim: true })
     imageUrl?: string;
+
+    // Original uploaded image filename
+    @Prop({ trim: true })
+    imageName?: string;
+
+    // Cloudinary public ID used for deleting images
+    @Prop({ trim: true })
+    imagePublicId?: string;
+
+    // Image upload timestamp
+    @Prop({ type: Date })
+    imageUploadedAt?: Date;
 
     @Prop({
         type: Types.ObjectId,
