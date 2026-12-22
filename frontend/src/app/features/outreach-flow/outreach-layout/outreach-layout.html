@@ -1,0 +1,175 @@
+<div class="outreach-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <!-- BRAND -->
+    <div class="brand">
+      <div class="brand-icon">O</div>
+
+      <div class="brand-name">
+        <h2>Outreach<span>Flow</span></h2>
+        <p>WORKSPACE PORTAL</p>
+      </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="sidebar-nav">
+      <p class="nav-heading">MAIN MENU</p>
+
+      <a
+        routerLink="/outreach-flow/home"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link"
+      >
+        <span class="nav-icon">⌂</span>
+        <span>Home</span>
+      </a>
+
+      <a routerLink="/outreach-flow/contacts" routerLinkActive="active" class="nav-link">
+        <span class="nav-icon">♧</span>
+        <span>Contacts</span>
+      </a>
+
+      <a routerLink="/outreach-flow/templates" routerLinkActive="active" class="nav-link">
+        <span class="nav-icon">▤</span>
+        <span>Templates</span>
+      </a>
+
+      <a routerLink="/outreach-flow/campaigns" routerLinkActive="active" class="nav-link">
+        <span class="nav-icon">↗</span>
+        <span>Campaigns</span>
+      </a>
+
+      @if (isAdmin) {
+        <p class="nav-heading settings-heading">WORKSPACE</p>
+
+        <a routerLink="/outreach-flow/settings" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">⚙</span>
+          <span>Workspace Settings</span>
+        </a>
+      }
+    </nav>
+
+    <!-- SIDEBAR FOOTER -->
+    <div class="sidebar-footer">
+      @if (isAdmin) {
+        <button class="footer-link" (click)="goToAdminPortal()">
+          <span>◈</span>
+          <span>Admin Portal</span>
+        </button>
+      }
+
+      <div class="sidebar-note">
+        <p>OutreachFlow</p>
+        <span>Manage your outreach smarter.</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- TOP HEADER -->
+    <header class="top-header">
+      <div class="header-left">
+        <span class="header-label">WORKSPACE OVERVIEW</span>
+        <h3>{{ selectedWorkspace?.name || 'Loading workspace...' }}</h3>
+      </div>
+
+      <div class="header-right">
+        <!-- WORKSPACE SELECTOR -->
+        <div class="header-workspace-selector">
+          <select
+            aria-label="Select workspace"
+            [ngModel]="selectedWorkspaceId"
+            (ngModelChange)="selectWorkspace($event)"
+            [disabled]="isLoading || workspaces.length === 0"
+          >
+            @for (workspace of workspaces; track workspace._id) {
+              <option [ngValue]="workspace._id">
+                {{ workspace.name }}
+              </option>
+            }
+          </select>
+        </div>
+
+        <!-- USER PROFILE -->
+        <div class="profile-menu-container">
+          <button
+            class="user-profile"
+            type="button"
+            (click)="toggleProfileMenu()"
+            [attr.aria-expanded]="showProfileMenu"
+            aria-label="Open profile menu"
+          >
+            <div class="user-avatar">{{ userInitial }}</div>
+
+            <div class="user-info">
+              <span>{{ userName }}</span>
+              <small>{{ selectedRole || 'Member' }}</small>
+            </div>
+
+            <span class="dropdown-arrow">⌄</span>
+          </button>
+
+          @if (showProfileMenu) {
+            <div class="profile-dropdown">
+              <button type="button" class="dropdown-item" disabled>My Account</button>
+
+              <button
+                type="button"
+                class="dropdown-item logout-item"
+                (click)="openLogoutConfirmation()"
+              >
+                Logout
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <section class="page-content">
+      @if (isLoading) {
+        <div class="loading-message">Loading your workspace...</div>
+      }
+
+      @if (errorMessage) {
+        <div class="error-message">
+          {{ errorMessage }}
+        </div>
+      }
+
+      @if (selectedWorkspace) {
+        <router-outlet></router-outlet>
+      }
+    </section>
+  </main>
+</div>
+
+<!-- LOGOUT CONFIRMATION MODAL -->
+@if (showLogoutConfirmation) {
+  <div class="logout-modal-overlay" (click)="cancelLogout()">
+    <div
+      class="logout-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="logout-title"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="logout-modal-icon">!</div>
+
+      <h2 id="logout-title">Confirm Logout</h2>
+
+      <p>Are you sure you want to log out of OutreachFlow?</p>
+
+      <div class="logout-modal-actions">
+        <button type="button" class="cancel-logout-button" (click)="cancelLogout()">Cancel</button>
+
+        <button type="button" class="confirm-logout-button" (click)="confirmLogout()">
+          Yes, Logout
+        </button>
+      </div>
+    </div>
+  </div>
+}
