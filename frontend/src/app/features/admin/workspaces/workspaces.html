@@ -1,0 +1,58 @@
+<div class="workspaces-container">
+  <h2>Workspaces</h2>
+
+  <form [formGroup]="workspaceForm" (ngSubmit)="createWorkspace()">
+    <div class="form-field">
+      <label for="workspaceName">Workspace Name</label>
+
+      <input
+        id="workspaceName"
+        type="text"
+        formControlName="name"
+        placeholder="Enter workspace name"
+      />
+
+      <div class="validation-space">
+        @if (
+          workspaceForm.controls.name.touched && workspaceForm.controls.name.hasError('required')
+        ) {
+          <p class="error">Workspace name is required.</p>
+        } @else if (workspaceForm.controls.name.hasError('maxlength')) {
+          <p class="error">Maximum 100 characters allowed.</p>
+        }
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="isCreating">
+      {{ isCreating ? 'Creating...' : 'Create Workspace' }}
+    </button>
+  </form>
+
+  @if (successMessage) {
+    <p class="success">{{ successMessage }}</p>
+  }
+
+  @if (isLoading) {
+    <p class="loading">Loading workspaces...</p>
+  }
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  @if (!isLoading && !errorMessage) {
+    @if (workspaces.length > 0) {
+      <div class="workspace-list">
+        @for (workspace of workspaces; track workspace._id) {
+          <div class="workspace-card">
+            <h3>{{ workspace.name }}</h3>
+            <p>Slug: {{ workspace.slug }}</p>
+            <p>Created: {{ workspace.createdAt | date }}</p>
+          </div>
+        }
+      </div>
+    } @else {
+      <p class="empty-state">No workspaces found. Create your first workspace!</p>
+    }
+  }
+</div>

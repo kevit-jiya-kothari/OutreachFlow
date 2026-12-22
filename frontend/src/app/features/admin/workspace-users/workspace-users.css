@@ -1,0 +1,366 @@
+.workspace-users-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Page Header */
+.page-header {
+  margin-bottom: 30px;
+}
+
+.page-header h2 {
+  font-size: 28px;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.page-header p,
+.section-header p {
+  color: #64748b;
+  margin: 0;
+}
+
+/* Workspace Selector */
+.workspace-selector {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.workspace-selector label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.workspace-selector select {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  background: white;
+  color: #334155;
+  outline: none;
+}
+
+.workspace-selector select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Members Section */
+.members-section {
+  background: white;
+  padding: 26px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  gap: 15px;
+}
+
+.section-header h3,
+.add-member-section h3 {
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.member-count {
+  background: #e0e7ff;
+  color: #3730a3;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Add Member Section */
+.add-member-section {
+  padding: 22px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+.add-member-form {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.add-member-form input,
+.add-member-form select {
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  background: white;
+  color: #334155;
+  outline: none;
+}
+
+.add-member-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+.add-member-form select {
+  min-width: 140px;
+  cursor: pointer;
+}
+
+.add-member-form input:focus,
+.add-member-form select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Add Button */
+.add-button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.add-button:hover {
+  background: #1d4ed8;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+  transform: translateY(-1px);
+}
+
+.add-button:active {
+  transform: scale(0.97);
+}
+
+/* Member List */
+.members-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.member-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  gap: 20px;
+  transition: background 0.2s ease;
+}
+
+.member-card:hover {
+  background: #f8fafc;
+}
+
+.member-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Avatar */
+.avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1d4ed8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.member-info h4 {
+  margin: 0 0 5px;
+  color: #1e293b;
+  font-size: 15px;
+}
+
+.member-info p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* Member Actions */
+.member-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+/* Role Badge */
+.role-badge {
+  min-width: 78px;
+  text-align: center;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.role-badge.admin {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.role-badge.editor {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.role-badge.viewer {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+/* Role Dropdown */
+.member-actions select {
+  min-width: 125px;
+  padding: 10px 32px 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.member-actions select:hover {
+  border-color: #2563eb;
+  background-color: #eff6ff;
+}
+
+.member-actions select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Remove Button */
+.remove-button {
+  min-width: 90px;
+  padding: 10px 15px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fff1f2;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.remove-button:hover {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: white;
+  box-shadow: 0 3px 8px rgba(220, 38, 38, 0.15);
+}
+
+.remove-button:active {
+  transform: scale(0.97);
+}
+
+/* Permission Message */
+.permission-message {
+  background: #eff6ff;
+  color: #1e40af;
+  padding: 15px 18px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  border: 1px solid #dbeafe;
+}
+
+/* Loading, Error and Empty States */
+.empty-state,
+.loading {
+  color: #64748b;
+  text-align: center;
+  padding: 25px;
+}
+
+.error {
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 800px) {
+  .member-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .member-actions {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .members-section {
+    padding: 18px;
+  }
+
+  .add-member-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .add-member-form input,
+  .add-member-form select,
+  .add-button {
+    width: 100%;
+  }
+
+  .section-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .member-actions {
+    gap: 10px;
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}

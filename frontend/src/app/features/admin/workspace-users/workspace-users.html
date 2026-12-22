@@ -1,0 +1,99 @@
+<div class="workspace-users-container">
+  <div class="page-header">
+    <div>
+      <h2>Workspace Users</h2>
+      <p>Manage users and their roles across your workspaces.</p>
+    </div>
+  </div>
+
+  <!-- Workspace Selector -->
+  <div class="workspace-selector">
+    <label for="workspace">Select Workspace</label>
+
+    <select
+      id="workspace"
+      [value]="selectedWorkspaceId"
+      (change)="loadMembers($any($event.target).value)"
+    >
+      <option value="">Select a workspace</option>
+
+      @for (workspace of workspaces; track workspace._id) {
+        <option [value]="workspace._id">
+          {{ workspace.name }}
+        </option>
+      }
+    </select>
+  </div>
+
+  @if (isLoading) {
+    <p class="loading">Loading...</p>
+  }
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  <!-- Members Section -->
+  @if (selectedWorkspaceId && !isLoading) {
+    <div class="members-section">
+      <div class="section-header">
+        <div>
+          <h3>Workspace Members</h3>
+          <p>Manage people who have access to this workspace.</p>
+        </div>
+
+        <div class="header-actions">
+          <span class="member-count">{{ members.length }} Members</span>
+
+          @if (canManageWorkspace) {
+            <button class="add-button" (click)="openAddUserPage()">+ Add User</button>
+          }
+        </div>
+      </div>
+
+      <!-- Members List -->
+      <div class="members-list">
+        @for (member of members; track member._id) {
+          <div class="member-card">
+            <div class="member-info">
+              <div class="avatar">
+                {{ member.userId.name.charAt(0).toUpperCase() }}
+              </div>
+
+              <div>
+                <h4>{{ member.userId.name }}</h4>
+                <p>{{ member.userId.email }}</p>
+              </div>
+            </div>
+
+            <div class="member-actions">
+              <span
+                class="role-badge"
+                [class.editor]="member.role === 'editor'"
+                [class.viewer]="member.role === 'viewer'"
+              >
+                {{ member.role }}
+              </span>
+
+              @if (canManageWorkspace && member.userId._id !== currentUserId) {
+                <!-- Update Role -->
+                <select
+                  [value]="member.role"
+                  (change)="updateMemberRole(member._id, $any($event.target).value)"
+                >
+                  <option value="editor">Editor</option>
+                  <option value="viewer">Viewer</option>
+                </select>
+
+                <!-- Remove Member -->
+                <button class="remove-button" (click)="removeMember(member._id)">Remove</button>
+              }
+            </div>
+          </div>
+        } @empty {
+          <p class="empty-state">No members found in this workspace.</p>
+        }
+      </div>
+    </div>
+  }
+</div>

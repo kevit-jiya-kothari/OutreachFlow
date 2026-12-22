@@ -1,0 +1,59 @@
+<div class="add-user-container">
+  <div class="page-header">
+    <div>
+      <h2>Add Workspace User</h2>
+      <p>Add a new user or assign an existing user to this workspace.</p>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <form [formGroup]="userForm" (ngSubmit)="addUser()">
+      <!-- Name -->
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input id="name" type="text" formControlName="name" placeholder="Enter full name" />
+
+        @if (userForm.controls.name.touched && userForm.controls.name.invalid) {
+          <small class="field-error">Name is required (maximum 100 characters).</small>
+        }
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input id="email" type="email" formControlName="email" placeholder="Enter email address" />
+
+        @if (userForm.controls.email.touched && userForm.controls.email.invalid) {
+          <small class="field-error">Please enter a valid email address.</small>
+        }
+      </div>
+
+      <!-- Role -->
+      <div class="form-group">
+        <label for="role">Workspace Role</label>
+        <select id="role" formControlName="role">
+          <option value="editor">Editor</option>
+          <option value="viewer">Viewer</option>
+        </select>
+      </div>
+
+      <!-- Messages -->
+      @if (errorMessage) {
+        <p class="error">{{ errorMessage }}</p>
+      }
+
+      @if (successMessage) {
+        <p class="success">{{ successMessage }}</p>
+      }
+
+      <!-- Buttons -->
+      <div class="form-actions">
+        <button type="button" class="cancel-button" (click)="cancel()">Cancel</button>
+
+        <button type="submit" class="submit-button" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Adding User...' : 'Add User' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
