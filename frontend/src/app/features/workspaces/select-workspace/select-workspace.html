@@ -1,0 +1,19 @@
+<div class="workspace-container">
+  <div class="workspace-card">
+    <h2>Select Your Workspace</h2>
+    <p>Choose a workspace to continue to OutreachFlow.</p>
+
+    <div class="workspace-list">
+      @for (membership of workspaces; track membership._id) {
+        <div class="workspace-item">
+          <div class="workspace-info">
+            <h3>{{ membership.workspaceId.name }}</h3>
+            <span class="role">{{ membership.role | titlecase }}</span>
+          </div>
+
+          <button (click)="selectWorkspace(membership)">Select</button>
+        </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,310 @@
+<div class="templates-container">
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <h2>Message Templates</h2>
+      <p>Create and manage reusable message templates for your workspace.</p>
+    </div>
+
+    @if (canManageTemplates && selectedWorkspaceId) {
+      <button type="button" class="primary-button" (click)="openCreateForm()">
+        + Create Template
+      </button>
+    }
+  </div>
+
+  <!-- ROLE INFORMATION -->
+  @if (selectedRole) {
+    <div class="role-info">
+      Current Role: <strong>{{ selectedRole | titlecase }}</strong>
+    </div>
+  }
+
+  <!-- MESSAGES -->
+  @if (successMessage) {
+    <p class="success-message">{{ successMessage }}</p>
+  }
+
+  @if (errorMessage) {
+    <p class="error-message">{{ errorMessage }}</p>
+  }
+
+  <!-- VIEWER MESSAGE -->
+  @if (isViewer) {
+    <p class="viewer-message">
+      You have read-only access. You can view templates but cannot create, edit, or delete them.
+    </p>
+  }
+
+  <!-- CREATE / EDIT TEMPLATE FORM -->
+  @if (showForm && canManageTemplates) {
+    <div class="template-form-card">
+      <h3>{{ editingTemplateId ? 'Edit Template' : 'Create New Template' }}</h3>
+
+      <form (ngSubmit)="saveTemplate()">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="templateName">Template Name</label>
+
+            <input
+              id="templateName"
+              type="text"
+              name="templateName"
+              [(ngModel)]="templateForm.name"
+              placeholder="Enter template name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="templateType">Template Type</label>
+
+            <select
+              id="templateType"
+              name="templateType"
+              [(ngModel)]="templateForm.type"
+              (ngModelChange)="onTemplateTypeChange()"
+              required
+            >
+              <option value="text">Text</option>
+              <option value="image">Text & Image</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group content-group">
+          <label for="templateContent">Message Content</label>
+
+          <textarea
+            id="templateContent"
+            name="templateContent"
+            [(ngModel)]="templateForm.content"
+            placeholder="Write your message template here..."
+            rows="5"
+            required
+          ></textarea>
+        </div>
+
+        <!-- IMAGE UPLOAD -->
+        @if (templateForm.type === 'image') {
+          <div class="form-group image-group">
+            <label for="templateImage">Upload Image</label>
+
+            <input
+              id="templateImage"
+              type="file"
+              name="templateImage"
+              accept="image/jpeg,image/png,image/webp"
+              (change)="onImageSelected($event)"
+            />
+
+            <small> Supported formats: JPG, JPEG, PNG and WEBP. Maximum file size: 5 MB. </small>
+
+            @if (imagePreview) {
+              <div class="image-preview-container">
+                <p>Image Preview</p>
+
+                <img
+                  [src]="imagePreview"
+                  [alt]="selectedFile?.name || templateForm.imageName || 'Template image'"
+                  class="image-preview"
+                />
+
+                @if (selectedFile) {
+                  <p class="selected-file-name">Selected file: {{ selectedFile.name }}</p>
+                } @else if (templateForm.imageName) {
+                  <p class="selected-file-name">Current image: {{ templateForm.imageName }}</p>
+                }
+
+                <button
+                  type="button"
+                  class="secondary-button remove-image-button"
+                  (click)="removeSelectedImage()"
+                >
+                  Remove Image
+                </button>
+              </div>
+            }
+          </div>
+        }
+
+        <!-- FORM BUTTONS -->
+        <div class="form-actions">
+          <button type="submit" class="primary-button" [disabled]="isSaving">
+            {{
+              isSaving
+                ? 'Uploading / Saving...'
+                : editingTemplateId
+                  ? 'Update Template'
+                  : 'Create Template'
+            }}
+          </button>
+
+          <button
+            type="button"
+            class="secondary-button"
+            (click)="cancelForm()"
+            [disabled]="isSaving"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <!-- TEMPLATES LIST -->
+  <div class="templates-list-section">
+    <!-- TOOLBAR -->
+    <div class="templates-toolbar">
+      <div>
+        <h3>All Templates</h3>
+        <p>{{ filteredTemplates.length }} templates displayed</p>
+      </div>
+
+      <div class="template-filter">
+        <label for="templateFilter">Filter by type</label>
+
+        <select id="templateFilter" name="templateFilter" [(ngModel)]="selectedTemplateFilter">
+          <option value="all">All Templates</option>
+          <option value="text">Text Templates</option>
+          <option value="image">Image Templates</option>
+        </select>
+      </div>
+    </div>
+
+    @if (isLoading) {
+      <p class="loading-message">Loading templates...</p>
+    } @else if (filteredTemplates.length > 0) {
+      <!-- COMPACT TEMPLATE LIST -->
+      <div class="template-list-card">
+        <!-- TABLE HEADER -->
+        <div class="template-list-header">
+          <span>Template Name</span>
+          <span>Template Type</span>
+          <span>Action</span>
+        </div>
+
+        <!-- TEMPLATE ROWS -->
+        @for (template of filteredTemplates; track template._id) {
+          <div class="template-list-row">
+            <!-- CLICKABLE TEMPLATE NAME -->
+            <div class="template-name-cell">
+              <button
+                type="button"
+                class="template-name-button"
+                (click)="viewTemplate(template._id)"
+              >
+                {{ template.name }}
+              </button>
+            </div>
+
+            <!-- TEMPLATE TYPE -->
+            <div class="template-type-cell">
+              <span
+                class="template-type"
+                [class.text-type]="template.type === 'text'"
+                [class.image-type]="template.type === 'image'"
+              >
+                {{ template.type === 'text' ? 'Text' : 'Text & Image' }}
+              </span>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="template-list-actions">
+              <button type="button" class="view-button" (click)="viewTemplate(template._id)">
+                View
+              </button>
+
+              @if (canManageTemplates) {
+                <button type="button" class="edit-button" (click)="editTemplate(template)">
+                  Edit
+                </button>
+
+                <button type="button" class="delete-button" (click)="deleteTemplate(template._id)">
+                  Delete
+                </button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    } @else if (templates.length > 0) {
+      <div class="empty-state">
+        <h3>No templates found</h3>
+        <p>There are no templates matching the selected filter.</p>
+      </div>
+    } @else {
+      <div class="empty-state">
+        <h3>No templates yet</h3>
+
+        <p>
+          @if (canManageTemplates) {
+            Create your first message template to get started.
+          } @else {
+            There are no templates in this workspace yet.
+          }
+        </p>
+      </div>
+    }
+  </div>
+
+  <!-- VIEW TEMPLATE MODAL -->
+  @if (showViewModal && selectedTemplate) {
+    <div class="modal-overlay" (click)="closeViewModal()">
+      <div
+        class="template-modal"
+        (click)="$event.stopPropagation()"
+        (keydown.escape)="closeViewModal()"
+      >
+        <div class="modal-header">
+          <h3>Template Details</h3>
+
+          <button
+            type="button"
+            class="close-button"
+            (click)="closeViewModal()"
+            aria-label="Close modal"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="modal-content">
+          <h4>{{ selectedTemplate.name }}</h4>
+
+          <span
+            class="template-type"
+            [class.text-type]="selectedTemplate.type === 'text'"
+            [class.image-type]="selectedTemplate.type === 'image'"
+          >
+            {{ selectedTemplate.type === 'text' ? 'Text' : 'Text & Image' }}
+          </span>
+
+          <div class="modal-message">
+            <strong>Message Content</strong>
+            <p>{{ selectedTemplate.content }}</p>
+          </div>
+
+          @if (selectedTemplate.type === 'image' && selectedTemplate.imageUrl) {
+            <div class="modal-image">
+              <strong>Attached Image</strong>
+
+              <img [src]="selectedTemplate.imageUrl" [alt]="selectedTemplate.name" />
+            </div>
+          }
+        </div>
+
+        <div class="modal-actions">
+          @if (canManageTemplates) {
+            <button type="button" class="edit-button" (click)="editTemplate(selectedTemplate)">
+              Edit Template
+            </button>
+          }
+
+          <button type="button" class="secondary-button" (click)="closeViewModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

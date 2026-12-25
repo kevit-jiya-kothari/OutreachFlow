@@ -1,0 +1,194 @@
+<div class="contacts-container">
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <h2>Contacts</h2>
+      <p>Manage and organize your workspace contacts.</p>
+    </div>
+  </div>
+
+  <!-- WORKSPACE SELECTOR -->
+  <!-- <div class="workspace-selector">
+    <label for="workspace">Select Workspace</label>
+
+    <select id="workspace" [ngModel]="selectedWorkspaceId" (ngModelChange)="loadContacts($event)">
+      @for (workspace of workspaces; track workspace._id) {
+        <option [value]="workspace._id">
+          {{ workspace.name }}
+        </option>
+      }
+    </select>
+  </div> -->
+
+  <!-- ROLE INFORMATION -->
+  @if (selectedRole) {
+    <div class="role-info">
+      Current Role: <strong>{{ selectedRole | titlecase }}</strong>
+    </div>
+  }
+
+  <!-- MESSAGES -->
+  @if (successMessage) {
+    <p class="success-message">{{ successMessage }}</p>
+  }
+
+  @if (errorMessage) {
+    <p class="error-message">{{ errorMessage }}</p>
+  }
+
+  <!-- VIEWER MESSAGE -->
+  @if (isViewer) {
+    <p class="viewer-message">
+      You have read-only access. You can view contacts but cannot add, edit, or delete them.
+    </p>
+  }
+
+  <!-- CONTACT FORM: ADMIN AND EDITOR ONLY -->
+  @if (selectedWorkspaceId && canManageContacts) {
+    <div class="contact-form-card">
+      <h3>{{ editingContactId ? 'Edit Contact' : 'Add New Contact' }}</h3>
+
+      <form (ngSubmit)="saveContact()">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+
+            <input
+              id="name"
+              type="text"
+              name="name"
+              [(ngModel)]="contactForm.name"
+              placeholder="Enter contact name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+
+            <input
+              id="email"
+              type="email"
+              name="email"
+              [(ngModel)]="contactForm.email"
+              placeholder="Enter email address"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+
+            <input
+              id="phone"
+              type="tel"
+              name="phone"
+              [(ngModel)]="contactForm.phone"
+              placeholder="Enter phone number"
+            />
+          </div>
+        </div>
+
+        <!-- TAGS -->
+        <div class="form-group tags-group">
+          <label>Contact Tags</label>
+
+          <div class="tag-options">
+            @for (tag of ['lead', 'premium', 'VIP']; track tag) {
+              <button
+                type="button"
+                class="tag-option"
+                [class.selected]="contactForm.tags.includes($any(tag))"
+                (click)="toggleTag($any(tag))"
+              >
+                {{ tag }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- FORM BUTTONS -->
+        <div class="form-actions">
+          <button type="submit" class="primary-button" [disabled]="isSaving">
+            {{ isSaving ? 'Saving...' : editingContactId ? 'Update Contact' : 'Add Contact' }}
+          </button>
+
+          @if (editingContactId) {
+            <button type="button" class="secondary-button" (click)="resetForm()">Cancel</button>
+          }
+        </div>
+      </form>
+    </div>
+  }
+
+  <!-- CONTACT LIST -->
+  <div class="contacts-list-section">
+    <div class="section-header">
+      <div>
+        <h3>All Contacts</h3>
+        <p>{{ contacts.length }} contacts in this workspace</p>
+      </div>
+    </div>
+
+    @if (isLoading) {
+      <p class="loading-message">Loading contacts...</p>
+    } @else if (contacts.length > 0) {
+      <div class="contacts-grid">
+        @for (contact of contacts; track contact._id) {
+          <div class="contact-card">
+            <div class="contact-card-header">
+              <div class="contact-avatar">
+                {{ contact.name.charAt(0).toUpperCase() }}
+              </div>
+
+              <div class="contact-info">
+                <h4>{{ contact.name }}</h4>
+                <p>{{ contact.email }}</p>
+              </div>
+            </div>
+
+            <div class="contact-details">
+              <p>
+                <strong>Phone:</strong>
+                {{ contact.phone || 'Not provided' }}
+              </p>
+            </div>
+
+            <!-- CONTACT TAGS -->
+            <div class="contact-tags">
+              @for (tag of contact.tags; track tag) {
+                <span class="contact-tag" [class]="tag.toLowerCase()">
+                  {{ tag }}
+                </span>
+              }
+            </div>
+
+            <!-- ACTIONS: ADMIN AND EDITOR ONLY -->
+            @if (canManageContacts) {
+              <div class="contact-actions">
+                <button type="button" class="edit-button" (click)="editContact(contact)">
+                  Edit
+                </button>
+
+                <button type="button" class="delete-button" (click)="deleteContact(contact._id)">
+                  Delete
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    } @else if (!errorMessage && !isLoading) {
+      <div class="empty-state">
+        <h3>No contacts yet</h3>
+        <p>
+          @if (canManageContacts) {
+            Add your first contact using the form above.
+          } @else {
+            There are no contacts in this workspace yet.
+          }
+        </p>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,101 @@
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <!-- BRAND -->
+    <div class="brand">
+      <div class="brand-icon">O</div>
+
+      <div class="brand-name">
+        <h2>Outreach<span>Flow</span></h2>
+        <p>ADMIN PORTAL</p>
+      </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="sidebar-nav">
+      <p class="nav-heading">MAIN MENU</p>
+
+      <a routerLink="/admin/workspaces" routerLinkActive="active" class="nav-link">
+        <span class="nav-icon">▦</span>
+        <span>Workspaces</span>
+      </a>
+
+      <a routerLink="/admin/workspace-users" routerLinkActive="active" class="nav-link">
+        <span class="nav-icon">♧</span>
+        <span>Workspace Users</span>
+      </a>
+    </nav>
+
+    <!-- SIDEBAR FOOTER -->
+    <div class="sidebar-footer">
+      <div class="sidebar-note">
+        <p>OutreachFlow</p>
+        <span>Manage your workspaces smarter.</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <header class="top-header">
+      <div class="header-welcome">
+        <h3>Welcome, {{ adminName }}!</h3>
+      </div>
+
+      <div class="profile-menu-container">
+        <button
+          class="admin-profile"
+          type="button"
+          (click)="toggleProfileMenu()"
+          [attr.aria-expanded]="showProfileMenu"
+        >
+          <div class="admin-avatar">A</div>
+
+          <div class="admin-info">
+            <span>Administrator</span>
+            <small>Admin</small>
+          </div>
+
+          <span class="dropdown-arrow">⌄</span>
+        </button>
+
+        @if (showProfileMenu) {
+          <div class="profile-dropdown">
+            <button type="button" class="dropdown-item" disabled>
+              <span>👤</span>
+              My Account
+            </button>
+
+            <button type="button" class="dropdown-item logout-item" (click)="requestLogout()">
+              <span>↪</span>
+              Logout
+            </button>
+          </div>
+        }
+      </div>
+    </header>
+
+    <section class="page-content">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+
+  <!-- LOGOUT CONFIRMATION -->
+  @if (showLogoutConfirmation) {
+    <div class="modal-overlay">
+      <div class="logout-modal">
+        <div class="modal-icon">↪</div>
+
+        <h3>Confirm Logout</h3>
+
+        <p>Are you sure you want to log out of OutreachFlow?</p>
+
+        <div class="modal-actions">
+          <button class="cancel-button" (click)="showLogoutConfirmation = false">Cancel</button>
+
+          <button class="confirm-button" (click)="logout()">Yes, Logout</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>
